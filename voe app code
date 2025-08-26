@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Politics Voting App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 2em;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .candidate {
+      margin: 1em 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    #results {
+      margin-top: 2em;
+    }
+    #img{
+        height: 25px;
+        width:25px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🗳️ Vote for Your Favorite Candidate</h1>
+
+  <div class="candidate">
+    <p>TVK <img id="img"src="https://www.peacockride.com/cdn/shop/files/TVKAsset1_1024x1024.jpg?v=1725097335"></p>
+    <br>
+    <button onclick="vote('A')">Vote</button>
+  </div>
+
+  <div class="candidate">
+    <p>DMK <img id="img"src= "https://images.seeklogo.com/logo-png/41/2/dmk-logo-png_seeklogo-411320.png"></p>
+    <button onclick="vote('B')">Vote</button>
+  </div>
+
+  <div class="candidate">
+    <p>ADMK <img id="img"src= "https://e7.pngegg.com/pngimages/721/548/png-clipart-all-india-anna-dravida-munnetra-kazhagam-political-party-election-india-leaf-logo-thumbnail.png"></p>
+    <button onclick="vote('C')">Vote</button>
+  </div>
+  
+  <div id="results" class="hidden">
+    <h2>📊 Voting Results</h2>
+    <p>TVK: <span id="countA">0</span> votes</p>
+    <p>DMK: <span id="countB">0</span> votes</p>
+    <p>ADMK: <span id="countC">0</span> votes</p>
+    
+  </div>
+
+  <script>
+    const voteCounts = {
+      A: parseInt(localStorage.getItem("votesA") || "0"),
+      B: parseInt(localStorage.getItem("votesB") || "0"),
+      C: parseInt(localStorage.getItem("votesC") || "0")
+      
+      
+    };
+
+    function vote(candidate) {
+      if (localStorage.getItem("hasVoted")) {
+        alert("You have already voted!");
+        return;
+      }
+
+      voteCounts[candidate]++;
+      localStorage.setItem(`votes${candidate}`, voteCounts[candidate]);
+      localStorage.setItem("hasVoted", "true");
+      showResults();
+    }
+
+    function showResults() {
+      document.getElementById("countA").textContent = voteCounts.A;
+      document.getElementById("countB").textContent = voteCounts.B;
+      document.getElementById("countC").textContent = voteCounts.C;
+      document.getElementById("results").classList.remove("hidden");
+    }
+
+    // Show results if already voted
+    if (localStorage.getItem("hasVoted")) {
+      showResults();
+    }
+  </script>
+</body>
+</html>
